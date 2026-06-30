@@ -1,25 +1,29 @@
 {
-  "name": "ticketbari-online-ticket-booking",
+  "name": "ticketbari-server",
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "main": "src/server.js",
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
-    "server": "npm --prefix server run dev",
-    "client": "vite --host 127.0.0.1",
-    "build": "vite build",
-    "build:server": "npm --prefix server run check",
-    "preview": "vite preview --host 127.0.0.1"
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "seed": "node src/seed.js",
+    "check": "node --check src/server.js"
   },
   "dependencies": {
-    "@stripe/react-stripe-js": "^6.6.0",
-    "@stripe/stripe-js": "^9.8.0",
-    "@vitejs/plugin-react": "latest",
+    "bcryptjs": "latest",
     "better-auth": "^1.6.20",
-    "lucide-react": "latest",
-    "react": "latest",
-    "react-dom": "latest",
-    "typescript": "latest",
-    "vite": "latest"
+    "cors": "latest",
+    "dotenv": "latest",
+    "express": "latest",
+    "helmet": "latest",
+    "jsonwebtoken": "latest",
+    "mongodb": "^7.3.0",
+    "mongoose": "latest",
+    "morgan": "latest",
+    "stripe": "latest"
+  },
+  "devDependencies": {
+    "nodemon": "latest"
   }
 }

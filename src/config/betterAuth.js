@@ -25,5 +25,5 @@ export const auth = betterAuth({
       clientSecret: process.env.GOOGLE_CLIENT_SECRET || '',
     },
   },
-  trustedOrigins: [process.env.CLIENT_URL || 'http://127.0.0.1:5173'],
+  trustedOrigins: (process.env.CLIENT_URL || 'http://127.0.0.1:5173').split(',').map(url => url.trim()),
 });

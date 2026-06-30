@@ -1,8 +1,13 @@
+import 'dotenv/config';
 import { MongoClient } from 'mongodb';
 import { betterAuth } from 'better-auth';
 import { mongodbAdapter } from 'better-auth/adapters/mongodb';
 
-const client = new MongoClient(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/ticketbari');
+if (!process.env.MONGODB_URI) {
+  throw new Error('MONGODB_URI is missing. Add it to ticketbari-server/.env');
+}
+
+const client = new MongoClient(process.env.MONGODB_URI);
 let dbPromise;
 
 async function getDatabase() {
